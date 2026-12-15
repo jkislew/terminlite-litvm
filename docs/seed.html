@@ -1,0 +1,105 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Milestone TerminLite — LitVM LiteForge</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e8eef7;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55}
+h1{color:#7dd3fc}.card{background:#13203a;border-radius:14px;padding:20px;margin:16px 0}
+.warn{background:#3a1a1a;border:1px solid #b91c1c;border-radius:14px;padding:16px 20px;margin:16px 0}
+code{color:#fbbf24;word-break:break-all}button{background:#0284c7;color:#fff;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;font-size:16px;margin:6px 6px 6px 0}
+button:disabled{background:#334155;cursor:not-allowed}a{color:#7dd3fc}.ok{color:#4ade80}.bad{color:#f87171}
+#log{white-space:pre-wrap;font-family:monospace;font-size:13px;background:#0b1220;border-radius:8px;padding:12px;min-height:60px}</style></head>
+<body><h1>Seed Milestone TerminLite</h1>
+<p>Kontrak kamu: <code>0x559Be958dCFEf8027E176395033B06bF98a0cc27</code> di <b>LitVM LiteForge Testnet</b> (4441).
+Kamu berperan sebagai <b>client</b>. Torque menangani contractor, agent checker, dan supervisor.</p>
+<div class="warn"><b>⚠️ TESTNET SAJA.</b> Wallet client <code>0xc3C3E494DCC65535feae7027dAC91AE5041333Ef</code> compromised.
+Cek popup Rabby sebelum tanda tangan: network LitVM LiteForge, tujuan kontrak di atas.</div>
+<div class="card"><h3>Peran</h3>
+<p>Client (kamu): <code>0xc3C3E494DCC65535feae7027dAC91AE5041333Ef</code><br>
+Contractor (Torque): <code>0x001c446100Fe50d680D5b3aA4Ce143bfdc68FD42</code><br>
+Supervisor (Torque): <code>0xb8FfDeF871F36B68889A9F1cfEcB562085E3ED95</code><br>
+Agent checker (Torque): <code>0x0E34917DA85875dEe7dBf765aA1f3EF533A4ACF6</code></p>
+<p>Milestone: <b>Termin 1 - Pondasi Klinik Sehat</b>, nilai <b>0,005 zkLTC</b>.<br>
+Spec checklist hash: <code>0x72af6dac98bcde02aa9dce3357aa8d99c31a676081bddb49b55e98fa8a557229</code></p></div>
+<div class="card"><h3>1. Connect wallet client</h3>
+<button id="btnConnect">Connect Wallet + Switch ke LiteForge</button>
+<p>Alamat terhubung: <code id="addr">belum connect</code></p><p id="addrCheck"></p>
+<p>Saldo zkLTC: <b id="bal">–</b> · Milestone count: <b id="count">–</b></p></div>
+<div class="card"><h3>2. Tanda tangan kamu #1 — Fund milestone</h3>
+<p>Mengunci <b>0,005 zkLTC</b> ke kontrak untuk milestone 0. Setelah ini Torque submit evidence,
+agent attest, dan supervisor approve.</p>
+<button id="btnFund" disabled>Fund Milestone 0,005 zkLTC</button></div>
+<div class="card"><h3>3. Tanda tangan kamu #2 — Approve &amp; release</h3>
+<p>Klik hanya setelah Torque bilang agent sudah attest + supervisor approve.
+Approve client ini memicu release 0,005 zkLTC ke contractor. Value transaksi 0.</p>
+<button id="btnApprove" disabled>Approve Milestone 0 (Release)</button></div>
+<div class="card"><h3>Log</h3><div id="log"></div></div>
+<script>
+const TARGET="0xc3c3e494dcc65535feae7027dac91ae5041333ef";
+const CONTRACT="0x559Be958dCFEf8027E176395033B06bF98a0cc27";
+const CHAIN_HEX="0x1159";
+let account=null;
+const $=id=>document.getElementById(id);
+function log(m){$("log").textContent+=m+"\n";}
+const padAddr=a=>a.toLowerCase().replace("0x","").padStart(64,"0");
+function fundData(){
+  const title="Termin 1 - Pondasi Klinik Sehat";
+  const titleHex=[...new TextEncoder().encode(title)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  return "0xfbc4b0c0"
+    +padAddr("0x001c446100Fe50d680D5b3aA4Ce143bfdc68FD42")
+    +padAddr("0xb8FfDeF871F36B68889A9F1cfEcB562085E3ED95")
+    +padAddr("0x0E34917DA85875dEe7dBf765aA1f3EF533A4ACF6")
+    +"72af6dac98bcde02aa9dce3357aa8d99c31a676081bddb49b55e98fa8a557229"
+    +(160).toString(16).padStart(64,"0")
+    +(title.length).toString(16).padStart(64,"0")
+    +titleHex.padEnd(64,"0");
+}
+async function ensureChain(){
+  try{await ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN_HEX}]});}
+  catch(e){
+    if(e.code===4902||/unrecognized|not added/i.test(e.message||"")){
+      await ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:CHAIN_HEX,chainName:"LitVM LiteForge Testnet",nativeCurrency:{name:"zkLTC",symbol:"zkLTC",decimals:18},rpcUrls:["https://rpc.testnet.liteforge.zeeve.net/"],blockExplorerUrls:["https://explorer.testnet.liteforge.zeeve.net/"]}]});
+    }else throw e;
+  }
+}
+async function refresh(){
+  const b=await ethereum.request({method:"eth_getBalance",params:[account,"latest"]});
+  $("bal").textContent=(parseInt(b,16)/1e18).toFixed(5);
+  const c=await ethereum.request({method:"eth_call",params:[{to:CONTRACT,data:"0x0681ca55"},"latest"]});
+  $("count").textContent=parseInt(c,16);
+}
+async function waitTx(tx,label){
+  log(label+" tx: "+tx);
+  for(let i=0;i<60;i++){
+    await new Promise(r=>setTimeout(r,3000));
+    const rc=await ethereum.request({method:"eth_getTransactionReceipt",params:[tx]});
+    if(rc){log(label+(rc.status==="0x1"?" SUKSES.":" GAGAL/revert."));await refresh();return rc;}
+  }
+  log(label+" receipt belum muncul, cek explorer: https://explorer.testnet.liteforge.zeeve.net/tx/"+tx);
+}
+$("btnConnect").onclick=async()=>{
+  if(!window.ethereum){log("Wallet tidak ditemukan di Chrome ini.");return;}
+  try{
+    account=(await ethereum.request({method:"eth_requestAccounts"}))[0];
+    await ensureChain();
+    $("addr").textContent=account;
+    const ok=account.toLowerCase()===TARGET;
+    $("addrCheck").innerHTML=ok?'<span class="ok">✔ Sesuai wallet client.</span>':'<span class="bad">✘ Bukan wallet client. Ganti akun di Rabby.</span>';
+    $("btnFund").disabled=!ok;$("btnApprove").disabled=!ok;
+    await refresh();log("Connected @ LiteForge (4441)");
+  }catch(e){log("Connect gagal: "+(e.message||e));}
+};
+$("btnFund").onclick=async()=>{
+  try{await ensureChain();log("Menunggu tanda tangan fund 0,005 zkLTC…");
+    const tx=await ethereum.request({method:"eth_sendTransaction",params:[{from:account,to:CONTRACT,data:fundData(),value:"0x11c37937e08000"}]});
+    const rc=await waitTx(tx,"Fund");
+    if(rc&&rc.status==="0x1")log("Milestone 0 ter-fund. Bilang ke Torque: lanjut evidence + attest + supervisor approve.");
+  }catch(e){log("Fund batal/gagal: "+(e.message||e));}
+};
+$("btnApprove").onclick=async()=>{
+  try{await ensureChain();log("Menunggu tanda tangan approve milestone 0…");
+    const data="0xb759f954"+(0).toString(16).padStart(64,"0");
+    const tx=await ethereum.request({method:"eth_sendTransaction",params:[{from:account,to:CONTRACT,data,value:"0x0"}]});
+    const rc=await waitTx(tx,"Approve");
+    if(rc&&rc.status==="0x1")log("Approve sukses. Jika supervisor sudah approve, dana rilis ke contractor.");
+  }catch(e){log("Approve batal/gagal: "+(e.message||e));}
+};
+if(window.ethereum){ethereum.on&&ethereum.on("accountsChanged",()=>location.reload());ethereum.on&&ethereum.on("chainChanged",()=>location.reload());}
+</script></body></html>
