@@ -1,0 +1,13 @@
+# Deployment — LitVM LiteForge (chain 4441)
+- Contract: 0x5C7428AabE71eEDBCa03A6B50B53AC5B0edC0ead
+- Deploy tx: 0xf96cf5caef3c6dbf5beeac1bd119b838f9fd666f5d6a3947425276255d34064b
+- Deployer/client: 0x0AC12d16AA0C433f24E9Fb3d1f7818FdAa6802dC (faucet 0.05 zkLTC, tx 0xeb57bc4d470f49a84a01763a2591ef5ffb44ff6c0bde3b239ae594f183a8232f)
+- Contractor: 0x001c446100Fe50d680D5b3aA4Ce143bfdc68FD42
+- Supervisor: 0xb8FfDeF871F36B68889A9F1cfEcB562085E3ED95
+- Agent checker: 0x0E34917DA85875dEe7dBf765aA1f3EF533A4ACF6
+- Proof: 3 milestones funded 0.005 zkLTC each, evidence submitted, agent attested,
+  client + supervisor approved, released. milestoneCount=3, totalReleased=0.015 zkLTC.
+- Release txs: 0x4864932e204c7875e6bd135e7e77a9b65f8ee7d9e52a2f857e1e3a3e4c5c0229,
+  0x14e783c9708454b3ea5a66e4a2e3b4b181d51e12aa6897177487c45b74da13bd,
+  0x1ac5d5c16130fe3bdd55069067b0294eac927d5ab952017a2efd7a2ba4c6d446
+- Explorer: https://explorer.testnet.liteforge.zeeve.net/address/0x5C7428AabE71eEDBCa03A6B50B53AC5B0edC0ead

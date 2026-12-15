@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TerminLite — construction milestone escrow on LitVM</title>
+<style>body{font-family:system-ui;background:#0b1220;color:#e8eef7;max-width:760px;margin:40px auto;padding:0 20px}h1{color:#7dd3fc}.card{background:#13203a;border-radius:14px;padding:20px;margin:16px 0}code{color:#fbbf24}button{background:#0284c7;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}</style></head>
+<body><h1>TerminLite</h1>
+<p>Construction milestone (<em>termin</em>) escrow on <b>LitVM LiteForge</b> (chain 4441, zkLTC).
+A small contractor bills per milestone: the client locks zkLTC against a locked spec checklist hash,
+the contractor submits an evidence hash, an <b>agent checker attests</b> the evidence matches the checklist,
+then client + supervisor approve before release. No attestation, no release.</p>
+<div class="card"><h3>Live state</h3><p>Contract: <code id="addr">deploying…</code></p>
+<p>Milestones: <b id="count">–</b> · Total released: <b id="total">–</b> zkLTC</p>
+<button onclick="refresh()">Refresh from LiteForge RPC</button></div>
+<div class="card"><h3>Flow</h3><ol><li>Client funds milestone + spec checklist hash</li>
+<li>Contractor submits evidence hash</li><li>Agent checker attests checklist match</li>
+<li>Client &amp; supervisor approve → zkLTC released</li><li>Dispute → supervisor resolves</li></ol></div>
+<script>
+const RPC="https://rpc.testnet.liteforge.zeeve.net/", CONTRACT="0x5C7428AabE71eEDBCa03A6B50B53AC5B0edC0ead";
+async function call(data){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:CONTRACT,data},"latest"]})});return (await r.json()).result}
+async function refresh(){document.getElementById("addr").textContent=CONTRACT;
+ if(CONTRACT.startsWith("__"))return;
+ const c=await call("0x0681ca55"); document.getElementById("count").textContent=parseInt(c,16);
+ const t=await call("0xe33b7de3"); document.getElementById("total").textContent=(parseInt(t,16)/1e18).toFixed(3);}
+refresh();
+</script></body></html>

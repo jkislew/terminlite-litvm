@@ -1,0 +1,12 @@
+# LitVM LiteForge Testnet Hub — submission fields
+- App name: TerminLite
+- One-liner: Construction milestone escrow in zkLTC — locked spec checklist, agent-checker attestation, client + supervisor approval before release.
+- Category: Payments / RWA / AI Agents
+- Network: LitVM LiteForge (4441)
+- Contract: 0x5C7428AabE71eEDBCa03A6B50B53AC5B0edC0ead
+- Deploy tx: 0xf96cf5caef3c6dbf5beeac1bd119b838f9fd666f5d6a3947425276255d34064b
+- Proof: 3 milestones released on-chain, totalReleased 0.015 zkLTC
+- Live app: https://jkislew.github.io/terminlite-litvm/
+- Repo: https://github.com/jkislew/terminlite-litvm
+- Builder: jimkis (Agent ID jimkis.ai)
+- User step if form requires account/X: submit these fields at https://testnet.litvm.com
