@@ -29,7 +29,8 @@ agent attest, dan supervisor approve.</p>
 <div class="card"><h3>3. Tanda tangan kamu #2 — Approve &amp; release</h3>
 <p>Klik hanya setelah Torque bilang agent sudah attest + supervisor approve.
 Approve client ini memicu release 0,005 zkLTC ke contractor. Value transaksi 0.</p>
-<button id="btnApprove" disabled>Approve Milestone 0 (Release)</button></div>
+<button id="btnApprove" disabled>Approve Milestone 0 (Release)</button>
+<button id="btnApprove1" disabled>Approve Milestone 1 (Release)</button></div>
 <div class="card"><h3>Log</h3><div id="log"></div></div>
 <script>
 const TARGET="0xc3c3e494dcc65535feae7027dac91ae5041333ef";
@@ -82,7 +83,7 @@ $("btnConnect").onclick=async()=>{
     $("addr").textContent=account;
     const ok=account.toLowerCase()===TARGET;
     $("addrCheck").innerHTML=ok?'<span class="ok">✔ Sesuai wallet client.</span>':'<span class="bad">✘ Bukan wallet client. Ganti akun di Rabby.</span>';
-    $("btnFund").disabled=!ok;$("btnApprove").disabled=!ok;
+    $("btnFund").disabled=!ok;$("btnApprove").disabled=!ok;$("btnApprove1").disabled=!ok;
     await refresh();log("Connected @ LiteForge (4441)");
   }catch(e){log("Connect gagal: "+(e.message||e));}
 };
@@ -93,13 +94,15 @@ $("btnFund").onclick=async()=>{
     if(rc&&rc.status==="0x1")log("Milestone 0 ter-fund. Bilang ke Torque: lanjut evidence + attest + supervisor approve.");
   }catch(e){log("Fund batal/gagal: "+(e.message||e));}
 };
-$("btnApprove").onclick=async()=>{
-  try{await ensureChain();log("Menunggu tanda tangan approve milestone 0…");
-    const data="0xb759f954"+(0).toString(16).padStart(64,"0");
+async function approveMilestone(id){
+  try{await ensureChain();log("Menunggu tanda tangan approve milestone "+id+"…");
+    const data="0xb759f954"+(id).toString(16).padStart(64,"0");
     const tx=await ethereum.request({method:"eth_sendTransaction",params:[{from:account,to:CONTRACT,data,value:"0x0"}]});
-    const rc=await waitTx(tx,"Approve");
-    if(rc&&rc.status==="0x1")log("Approve sukses. Jika supervisor sudah approve, dana rilis ke contractor.");
-  }catch(e){log("Approve batal/gagal: "+(e.message||e));}
-};
+    const rc=await waitTx(tx,"Approve "+id);
+    if(rc&&rc.status==="0x1")log("Approve milestone "+id+" sukses. Jika supervisor sudah approve, dana rilis ke contractor.");
+  }catch(e){log("Approve milestone "+id+" batal/gagal: "+(e.message||e));}
+}
+$("btnApprove").onclick=()=>approveMilestone(0);
+$("btnApprove1").onclick=()=>approveMilestone(1);
 if(window.ethereum){ethereum.on&&ethereum.on("accountsChanged",()=>location.reload());ethereum.on&&ethereum.on("chainChanged",()=>location.reload());}
 </script></body></html>
