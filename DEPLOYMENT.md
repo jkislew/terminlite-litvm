@@ -14,6 +14,10 @@
 - Explorer: https://explorer.testnet.liteforge.zeeve.net/address/0x559Be958dCFEf8027E176395033B06bF98a0cc27
 - Seed flow: docs/seed.html + SEED-FLOW.md (client signs fund + approve;
   Torque signs contractor/agent/supervisor steps)
+- Final verified state 2026-12-15 (RPC, chain 4441): milestoneCount=2;
+  milestones 0 and 1 each 0.005 zkLTC, clientApproved=true,
+  supervisorApproved=true, status=3 (Released); totalReleased=0.010 zkLTC
+  (10000000000000000 wei); contract balance=0.
 
 ## Earlier proof deployment
 - Contract: 0x5C7428AabE71eEDBCa03A6B50B53AC5B0edC0ead

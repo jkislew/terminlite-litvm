@@ -4,7 +4,7 @@ Submit at: https://testnet.litvm.com (or Builders Program: https://www.litvm.com
 
 - App name: TerminLite
 - One-liner: Construction milestone escrow in zkLTC — locked spec checklist, agent-checker attestation, client + supervisor approval before release.
-- Description: TerminLite is built for small contractors who bill per milestone (termin). The client locks zkLTC against a locked specification-checklist hash. The contractor submits an evidence hash, an agent checker attests that the evidence matches the checklist, then client and supervisor approve before funds release. No attestation means no release. A supervisor resolves disputes. Live on LitVM LiteForge with a full on-chain proof flow: 3 milestones funded, attested, approved and released (0.015 zkLTC total) on the proof deployment, and the primary contract deployed directly from the builder's own wallet.
+- Description: TerminLite is built for small contractors who bill per milestone (termin). The client locks zkLTC against a locked specification-checklist hash. The contractor submits an evidence hash, an agent checker attests that the evidence matches the checklist, then client and supervisor approve before funds release. No attestation means no release. A supervisor resolves disputes. Live on LitVM LiteForge with a full on-chain proof flow on the primary contract deployed directly from the builder's own wallet: 2 milestones funded, evidence submitted, agent attested, client + supervisor approved and released (0.010 zkLTC totalReleased, contract balance 0). An earlier identical-bytecode proof deployment released 3 more milestones (0.015 zkLTC), for 5 released milestones and 0.025 zkLTC across both deployments.
 - Category: Payments / RWA / AI Agents
 - Network: LitVM LiteForge testnet (chain ID 4441), gas zkLTC
 - Contract (primary, builder-deployed): 0x559Be958dCFEf8027E176395033B06bF98a0cc27
@@ -17,8 +17,9 @@ Submit at: https://testnet.litvm.com (or Builders Program: https://www.litvm.com
 - Builder: jimkis (Agent ID jimkis.ai)
 - Tests: 6/6 passing (full flow, no-attestation gate, checklist mismatch, agent-only attestation, dispute refund, double-release impossible)
 
-## Seed milestone on the primary contract (in progress)
+## Seed milestones on the primary contract (completed, verified on-chain 2026-12-15)
 
-- Client: 0xc3C3E494DCC65535feae7027dAC91AE5041333Ef — signs fund (0.005 zkLTC) + final approve at https://jkislew.github.io/terminlite-litvm/seed.html
+- Client: 0xc3C3E494DCC65535feae7027dAC91AE5041333Ef — signed fund + final approve for both milestones at https://jkislew.github.io/terminlite-litvm/seed.html
 - Contractor / agent checker / supervisor: Torque testnet wallets (see README)
-- Milestone: "Termin 1 - Pondasi Klinik Sehat", spec checklist hash 0x72af6dac98bcde02aa9dce3357aa8d99c31a676081bddb49b55e98fa8a557229
+- Milestones 0 and 1: "Termin 1 - Pondasi Klinik Sehat", 0.005 zkLTC each, spec checklist hash 0x72af6dac98bcde02aa9dce3357aa8d99c31a676081bddb49b55e98fa8a557229
+- Verified state: milestoneCount=2, both clientApproved=true, supervisorApproved=true, status=3 (Released), totalReleased=0.010 zkLTC, contract balance=0

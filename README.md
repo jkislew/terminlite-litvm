@@ -12,6 +12,9 @@ funds release. Disputes are resolved by the supervisor.
   - Deployed by builder wallet 0xc3C3E494DCC65535feae7027dAC91AE5041333Ef
   - Deploy tx: 0xa33fba9a24f65946ba535f4843507b26d23adb508442b1a4be3c0511da4da53b
   - Explorer: https://explorer.testnet.liteforge.zeeve.net/address/0x559Be958dCFEf8027E176395033B06bF98a0cc27
+  - Proof on primary contract (verified 2026-12-15): milestoneCount=2, both
+    milestones clientApproved=true, supervisorApproved=true, status=Released,
+    totalReleased=0.010 zkLTC, contract balance=0
 - Live app: https://jkislew.github.io/terminlite-litvm/
 - Seed milestone (client signs fund + approve): https://jkislew.github.io/terminlite-litvm/seed.html
 - Tests: `forge test` — 6/6 passing (full flow, no-attestation gate, checklist
